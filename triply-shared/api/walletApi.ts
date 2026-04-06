@@ -7,7 +7,7 @@ import type {
   ScanUpload,
 } from "../types"
 
-const BASE_URL = process.env.TRIPLY_API_URL ?? "http://localhost:8000"
+const BASE_URL = (typeof process !== "undefined" && process.env?.TRIPLY_API_URL) || "http://localhost:8000"
 
 const client = axios.create({ baseURL: BASE_URL })
 

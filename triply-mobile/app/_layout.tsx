@@ -12,7 +12,8 @@ export default function RootLayout() {
     <QueryClientProvider client={queryClient}>
       <Stack>
         <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-        <Stack.Screen name="itinerary/[id]" options={{ title: "Itinerary" }} />
+        <Stack.Screen name="itinerary/[id]" options={{ headerShown: false }} />
+        <Stack.Screen name="itinerary/wallet" options={{ headerShown: false }} />
       </Stack>
     </QueryClientProvider>
   )

@@ -1,7 +1,7 @@
 import axios from "axios"
 import type { TripRequest, ItineraryDay, ChatTurn } from "../types"
 
-const BASE_URL = process.env.TRIPLY_API_URL ?? "http://localhost:8000"
+const BASE_URL = (typeof process !== "undefined" && process.env?.TRIPLY_API_URL) || "http://localhost:8000"
 
 export interface PlanTripOptions {
   request: TripRequest

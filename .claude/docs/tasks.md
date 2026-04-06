@@ -5,11 +5,12 @@
 
 ## 🟡 Up Next
 
-- [ ] Install dependencies: `cd triply-shared && npm install && npm run build`, then `cd triply-frontend && npm install`, then `cd triply-mobile && npm install`
 - [ ] Fill in `.env` API keys: `ANTHROPIC_API_KEY` and `GOOGLE_PLACES_API_KEY` (minimum to test end-to-end)
-- [ ] Wire SSE streaming in web frontend: write `src/hooks/useSSEStream.ts`, update `Home.tsx` to call `plannerApi.planTrip` on submit + populate `itineraryStore`, update `ItineraryPage.tsx` to render streaming day cards
+- [ ] Wire SSE streaming in web frontend: write `src/hooks/useSSEStream.ts`, update `Home.tsx` to call `plannerApi.planTrip` on submit + populate `itineraryStore`, update `Generating.tsx` to auto-redirect on stream complete
 - [ ] Implement proper SSE day-by-day streaming in `ai_service.py`: buffer LLM chunks and emit complete `ItineraryDay` JSON objects per `data:` event (not raw token chunks)
-- [ ] Implement conversational refinement UI: ChatPanel alongside ItineraryPage, quick-action chips, call `refineTrip`, call `patchDays`
+- [ ] Wire "Save journey" → `createTrip`, "Start trip" → `activateTrip` in `ItineraryPage.tsx`
+- [ ] Wire Wallet screens: replace mock data with `getBudgetSummary`, wire `logExpense` and `sendWalletMessage`
+- [ ] Implement conversational refinement: wire `refineTrip` + `patchDays` in refinement panel
 
 ## ⚪ Backlog
 
@@ -55,6 +56,15 @@
 
 ## ✅ Done
 
+- [x] Design system documented — `.claude/docs/design.md` (Desert Oasis / Digital Mirage)
+- [x] Web UI — all 6 screens implemented (Home, Generating, Itinerary, Wallet, MyTrips, Preferences)
+- [x] Web UI — Desert Oasis Tailwind tokens, dark mode, shared UI primitives (Button, Card, Chip, Badge, CategoryPill, NavBar)
+- [x] Web — triply-shared CJS/ESM fix via Vite alias to TS source
+- [x] Web — PostCSS config created, Tailwind now compiles correctly
+- [x] Mobile UI — all screens implemented (Home, Trips, Preferences, Itinerary, Wallet)
+- [x] Mobile — StyleSheet-based Desert Oasis theme (NativeWind dropped due to Expo SDK 51 conflicts)
+- [x] Mobile — Ionicons tab bar, terracotta active state
+- [x] Mobile — Metro config wired to triply-shared TS source
 - [x] Initialize `triply-shared`: TypeScript package with all data model interfaces + constants + API service functions (`plannerApi`, `tripApi`, `walletApi`)
 - [x] Initialize `triply-backend`: FastAPI project structure, `main.py`, Dockerfile, `requirements.txt`, pydantic-settings config (with `get_allowed_origins()` fix), async SQLAlchemy + asyncpg, Alembic, all routers, all services, LLM client layer (Claude/Gemini/OpenAI)
 - [x] Set up Docker Compose: `postgis/postgis:15-3.4` (ARM64 native), redis, backend with hot-reload; Makefile with all dev targets
