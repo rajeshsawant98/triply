@@ -11,8 +11,8 @@ class ClaudeClient:
 
     async def complete(self, system: str, user: str) -> str:
         message = await self._client.messages.create(
-            model="claude-opus-4-6",
-            max_tokens=8192,
+            model="claude-sonnet-4-6",
+            max_tokens=16000,
             system=system,
             messages=[{"role": "user", "content": user}],
         )
@@ -20,8 +20,8 @@ class ClaudeClient:
 
     async def stream(self, system: str, user: str) -> AsyncIterator[str]:
         async with self._client.messages.stream(
-            model="claude-opus-4-6",
-            max_tokens=8192,
+            model="claude-sonnet-4-6",
+            max_tokens=16000,
             system=system,
             messages=[{"role": "user", "content": user}],
         ) as stream:

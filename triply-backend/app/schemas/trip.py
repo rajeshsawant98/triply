@@ -5,8 +5,8 @@ from pydantic import BaseModel, Field
 
 
 class TripRequestSchema(BaseModel):
-    destination: str
-    num_days: int = Field(ge=1, le=30)
+    destination: str = ""
+    num_days: int = Field(default=5, ge=1, le=30)
     budget: float | None = None
     budget_label: str | None = None
     season: str | None = None

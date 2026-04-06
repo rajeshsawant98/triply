@@ -5,9 +5,6 @@
 
 ## 🟡 Up Next
 
-- [ ] Fill in `.env` API keys: `ANTHROPIC_API_KEY` and `GOOGLE_PLACES_API_KEY` (minimum to test end-to-end)
-- [ ] Wire SSE streaming in web frontend: write `src/hooks/useSSEStream.ts`, update `Home.tsx` to call `plannerApi.planTrip` on submit + populate `itineraryStore`, update `Generating.tsx` to auto-redirect on stream complete
-- [ ] Implement proper SSE day-by-day streaming in `ai_service.py`: buffer LLM chunks and emit complete `ItineraryDay` JSON objects per `data:` event (not raw token chunks)
 - [ ] Wire "Save journey" → `createTrip`, "Start trip" → `activateTrip` in `ItineraryPage.tsx`
 - [ ] Wire Wallet screens: replace mock data with `getBudgetSummary`, wire `logExpense` and `sendWalletMessage`
 - [ ] Implement conversational refinement: wire `refineTrip` + `patchDays` in refinement panel
@@ -55,6 +52,16 @@
 - [ ] Write web component tests: Home prompt submit, ItineraryPage day card render, MyTrips list
 
 ## ✅ Done
+
+- [x] API keys added to `.env` (`ANTHROPIC_API_KEY`, `GOOGLE_PLACES_API_KEY`)
+- [x] SSE streaming wired end-to-end: `useSSEStream.ts` hook, `Generating.tsx` consumes stream, navigates to `/itinerary/:id` on complete
+- [x] `ai_service.py` — single LLM call (Sonnet), buffers full response, emits `_type:meta` + per-day SSE events
+- [x] `plannerApi.ts` — handles meta event via `onMeta` callback, sends snake_case fields backend expects
+- [x] `claude.py` — switched to `claude-sonnet-4-6`, increased `max_tokens` to 16000
+- [x] Backend logging — structured `[plan]` log lines for each pipeline stage
+- [x] Truncation recovery — salvages complete days from partially-truncated LLM responses
+- [x] Markdown fence stripping in both `extract_trip_intent` and `stream_itinerary`
+- [x] React StrictMode double-fire fix — removed `started.current` guard so cleanup→restart works correctly
 
 - [x] Design system documented — `.claude/docs/design.md` (Desert Oasis / Digital Mirage)
 - [x] Web UI — all 6 screens implemented (Home, Generating, Itinerary, Wallet, MyTrips, Preferences)

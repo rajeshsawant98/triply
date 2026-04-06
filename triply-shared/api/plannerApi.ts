@@ -3,29 +3,60 @@ import type { TripRequest, ItineraryDay, ChatTurn } from "../types"
 
 const BASE_URL = (typeof process !== "undefined" && process.env?.TRIPLY_API_URL) || "http://localhost:8000"
 
+export interface ItineraryMeta {
+  id: string
+  destination: string
+  numDays: number
+  summary: string
+  generatedAt: string
+  version: number
+  totalEstimatedCost: number
+}
+
 export interface PlanTripOptions {
-  request: TripRequest
+  /** Full TripRequest or just rawPrompt — backend extracts intent for missing fields. */
+  request: Pick<TripRequest, "rawPrompt"> & Partial<TripRequest>
   preferences?: Record<string, unknown>
+  onMeta?: (meta: ItineraryMeta) => void
   onDay: (day: ItineraryDay) => void
   onDone: () => void
   onError: (error: Error) => void
 }
 
 /**
- * Stream a new itinerary via SSE. Calls onDay as each day arrives.
- * Returns a cleanup function to close the connection.
+ * Stream a new itinerary via SSE.
+ * - First event: itinerary metadata (_type === "meta")
+ * - Subsequent events: ItineraryDay objects
+ * - Final event: "[DONE]"
+ * Returns a cleanup function to abort the stream.
  */
 export function planTrip(options: PlanTripOptions): () => void {
-  const { request, preferences, onDay, onDone, onError } = options
+  const { request, preferences, onMeta, onDay, onDone, onError } = options
 
   const controller = new AbortController()
+
+  const body = {
+    request: {
+      destination: "",
+      numDays: 5,
+      interests: [],
+      mustVisit: [],
+      exclusions: [],
+      dietaryPreferences: [],
+      ...request,
+      // backend expects snake_case via Pydantic alias — send camelCase, FastAPI handles it
+      raw_prompt: request.rawPrompt,
+      num_days: request.numDays ?? 5,
+    },
+    preferences,
+  }
 
   void (async () => {
     try {
       const response = await fetch(`${BASE_URL}/plan`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ request, preferences }),
+        body: JSON.stringify(body),
         signal: controller.signal,
       })
 
@@ -46,18 +77,21 @@ export function planTrip(options: PlanTripOptions): () => void {
         buffer = lines.pop() ?? ""
 
         for (const line of lines) {
-          if (line.startsWith("data: ")) {
-            const json = line.slice(6).trim()
-            if (json === "[DONE]") {
-              onDone()
-              return
+          if (!line.startsWith("data: ")) continue
+          const payload = line.slice(6).trim()
+          if (payload === "[DONE]") {
+            onDone()
+            return
+          }
+          try {
+            const parsed = JSON.parse(payload) as Record<string, unknown>
+            if (parsed._type === "meta") {
+              onMeta?.(parsed as unknown as ItineraryMeta)
+            } else {
+              onDay(parsed as unknown as ItineraryDay)
             }
-            try {
-              const day = JSON.parse(json) as ItineraryDay
-              onDay(day)
-            } catch {
-              // partial chunk — keep buffering
-            }
+          } catch {
+            // ignore malformed event
           }
         }
       }
