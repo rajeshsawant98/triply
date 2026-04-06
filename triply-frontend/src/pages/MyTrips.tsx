@@ -16,11 +16,11 @@ const FILTERS: { label: string; value: TripStatus | "all" }[] = [
 ]
 
 const DESTINATION_GRADIENTS = [
-  "from-terracotta/30 to-amber/20",
-  "from-sage/30 to-terracotta/10",
-  "from-amber/30 to-sage/10",
-  "from-stone/20 to-terracotta/20",
-  "from-terracotta/20 to-sage/20",
+  "from-teal/30 to-teal/10",
+  "from-stone/20 to-teal/20",
+  "from-teal/20 to-stone/10",
+  "from-teal/15 to-pebble/20",
+  "from-pebble/20 to-teal/15",
 ]
 
 function TripCard({ trip, index }: { trip: ReturnType<typeof getTrips> extends Promise<infer T> ? T[number] : never; index: number }) {
@@ -30,7 +30,7 @@ function TripCard({ trip, index }: { trip: ReturnType<typeof getTrips> extends P
       <Card className="overflow-hidden hover:shadow-warm-md transition-shadow duration-200 group">
         {/* Thumbnail */}
         <div className={`h-36 bg-gradient-to-br ${gradient} flex items-end p-4`}>
-          <span className="font-serif text-lg font-semibold text-clay dark:text-sand drop-shadow-sm">
+          <span className="font-serif text-lg font-semibold text-obsidian dark:text-sand drop-shadow-sm">
             {trip.destination}
           </span>
         </div>
@@ -56,7 +56,7 @@ function EmptyState() {
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064" />
         </svg>
       </div>
-      <h3 className="font-serif text-xl font-semibold text-clay dark:text-sand mb-2">
+      <h3 className="font-serif text-xl font-semibold text-obsidian dark:text-sand mb-2">
         No journeys yet
       </h3>
       <p className="text-stone dark:text-pebble text-sm mb-6 max-w-xs">
@@ -86,7 +86,7 @@ export default function MyTrips() {
       <main className="flex-1 max-w-screen-xl mx-auto w-full px-4 py-10 lg:px-8">
         {/* Header */}
         <div className="flex items-center justify-between mb-8">
-          <h1 className="font-serif text-3xl font-bold text-clay dark:text-sand">
+          <h1 className="font-serif text-3xl font-bold text-obsidian dark:text-sand">
             My Journeys
           </h1>
           <Link to="/">
@@ -103,8 +103,8 @@ export default function MyTrips() {
               className={`
                 shrink-0 rounded-chip px-5 py-2 text-sm font-medium transition-colors duration-150
                 ${filter === value
-                  ? "bg-terracotta text-white"
-                  : "bg-linen text-clay hover:bg-linen/70 dark:bg-ash dark:text-pebble dark:hover:bg-slate"
+                  ? "bg-teal text-white"
+                  : "bg-linen text-obsidian hover:bg-linen/70 dark:bg-ash dark:text-pebble dark:hover:bg-slate"
                 }
               `}
             >

@@ -1,9 +1,9 @@
 const categoryColors: Record<string, string> = {
-  food:          "bg-amber text-white",
-  culture:       "bg-[#9B7FBD] text-white",
-  transport:     "bg-stone text-white",
-  accommodation: "bg-[#5B8A8A] text-white",
-  leisure:       "bg-sage text-white",
+  food:          "bg-teal/20 text-teal dark:bg-teal/15 dark:text-teal-light",
+  culture:       "bg-teal/15 text-teal dark:bg-teal/10 dark:text-teal-light",
+  transport:     "bg-stone/20 text-stone dark:bg-stone/15 dark:text-pebble",
+  accommodation: "bg-teal/25 text-teal dark:bg-teal/15 dark:text-teal-light",
+  leisure:       "bg-teal/10 text-teal dark:bg-teal/10 dark:text-teal-light",
 }
 
 interface CategoryPillProps {

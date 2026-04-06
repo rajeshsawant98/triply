@@ -3,11 +3,11 @@ import type { TripStatus } from "triply-shared"
 const statusConfig: Record<TripStatus, { label: string; classes: string }> = {
   planning: {
     label: "Planned",
-    classes: "bg-terracotta/10 text-terracotta",
+    classes: "bg-teal/10 text-teal",
   },
   active: {
     label: "Active",
-    classes: "bg-sage/10 text-sage",
+    classes: "bg-teal/20 text-teal",
   },
   completed: {
     label: "Completed",

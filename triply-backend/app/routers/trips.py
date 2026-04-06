@@ -4,7 +4,7 @@ from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.deps import db_dep, llm_dep
-from app.schemas.trip import TripResponseSchema
+from app.schemas.trip import TripResponseSchema, GetTripResponseSchema
 from app.services.llm.base import LLMClient
 
 router = APIRouter()
@@ -22,7 +22,7 @@ async def create_trip(body: dict, db: AsyncSession = Depends(db_dep)):
     return await save_trip(body, db)
 
 
-@router.get("/{trip_id}")
+@router.get("/{trip_id}", response_model=GetTripResponseSchema)
 async def get_trip(trip_id: uuid.UUID, db: AsyncSession = Depends(db_dep)):
     from app.services.trip_service import get_trip_by_id
     result = await get_trip_by_id(trip_id, db)

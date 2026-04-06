@@ -6,21 +6,21 @@ export function NavBar() {
 
   return (
     <nav className="sticky top-0 z-50 flex items-center justify-between px-6 py-4 border-b border-linen bg-sand/80 backdrop-blur-md dark:border-slate dark:bg-obsidian/80">
-      <Link to="/" className="font-serif text-xl font-bold text-clay dark:text-sand">
-        <span className="text-terracotta">T</span>riply
+      <Link to="/" className="font-serif text-xl font-bold text-obsidian dark:text-sand">
+        <span className="text-teal">T</span>riply
       </Link>
 
       <div className="flex items-center gap-6">
-        <Link to="/trips" className="text-sm font-medium text-stone hover:text-clay dark:text-pebble dark:hover:text-sand transition-colors">
+        <Link to="/trips" className="text-sm font-medium text-stone hover:text-obsidian dark:text-pebble dark:hover:text-sand transition-colors">
           My Journeys
         </Link>
-        <Link to="/preferences" className="text-sm font-medium text-stone hover:text-clay dark:text-pebble dark:hover:text-sand transition-colors">
+        <Link to="/preferences" className="text-sm font-medium text-stone hover:text-obsidian dark:text-pebble dark:hover:text-sand transition-colors">
           Preferences
         </Link>
         <button
           onClick={toggle}
           aria-label="Toggle dark mode"
-          className="w-9 h-9 flex items-center justify-center rounded-full text-stone hover:text-clay hover:bg-linen dark:text-pebble dark:hover:text-sand dark:hover:bg-ash transition-colors"
+          className="w-9 h-9 flex items-center justify-center rounded-full text-stone hover:text-obsidian hover:bg-linen dark:text-pebble dark:hover:text-sand dark:hover:bg-ash transition-colors"
         >
           {isDark ? (
             <svg xmlns="http://www.w3.org/2000/svg" className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">

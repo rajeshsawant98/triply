@@ -16,7 +16,7 @@ const ACCESSIBILITY = [
 
 function SectionHeader({ title }: { title: string }) {
   return (
-    <h2 className="text-xs font-semibold tracking-widest uppercase text-terracotta mb-4">
+    <h2 className="text-xs font-semibold tracking-widest uppercase text-teal mb-4">
       {title}
     </h2>
   )
@@ -56,7 +56,7 @@ export default function Preferences() {
       <NavBar />
 
       <main className="flex-1 max-w-2xl mx-auto w-full px-4 py-10 lg:px-0">
-        <h1 className="font-serif text-3xl font-bold text-clay dark:text-sand mb-10">
+        <h1 className="font-serif text-3xl font-bold text-obsidian dark:text-sand mb-10">
           Your Preferences
         </h1>
 
@@ -135,8 +135,8 @@ export default function Preferences() {
               value={currency}
               onChange={(e) => { setCurrency(e.target.value); setSaved(false) }}
               className="
-                rounded-btn border border-linen bg-white px-4 py-2.5 text-sm text-clay
-                focus:outline-none focus:ring-2 focus:ring-terracotta
+                rounded-btn border border-linen bg-white px-4 py-2.5 text-sm text-obsidian
+                focus:outline-none focus:ring-2 focus:ring-teal
                 dark:bg-ash dark:border-slate dark:text-sand
               "
             >
@@ -172,9 +172,9 @@ export default function Preferences() {
                     type="checkbox"
                     checked={accessibility.includes(a)}
                     onChange={() => toggleItem(accessibility, a, setAccessibility)}
-                    className="w-4 h-4 rounded accent-terracotta cursor-pointer"
+                    className="w-4 h-4 rounded accent-teal cursor-pointer"
                   />
-                  <span className="text-sm text-clay dark:text-sand">{a}</span>
+                  <span className="text-sm text-obsidian dark:text-sand">{a}</span>
                 </label>
               ))}
             </div>
@@ -186,7 +186,7 @@ export default function Preferences() {
               Save preferences
             </Button>
             {saved && (
-              <span className="text-sm text-sage font-medium animate-pulse">
+              <span className="text-sm text-teal font-medium animate-pulse">
                 ✓ Saved
               </span>
             )}

@@ -27,11 +27,11 @@ export default function Generating() {
   return (
     <div className="min-h-screen bg-sand dark:bg-obsidian flex flex-col items-center justify-center px-4">
       {/* Animated wordmark */}
-      <div className="mb-8 flex items-center justify-center w-20 h-20 rounded-full border-2 border-terracotta/30 animate-pulse">
-        <span className="font-serif text-4xl font-bold text-terracotta">T</span>
+      <div className="mb-8 flex items-center justify-center w-20 h-20 rounded-full border-2 border-teal/30 animate-pulse">
+        <span className="font-serif text-4xl font-bold text-teal">T</span>
       </div>
 
-      <h2 className="font-serif text-2xl font-semibold text-clay dark:text-sand mb-2 text-center">
+      <h2 className="font-serif text-2xl font-semibold text-obsidian dark:text-sand mb-2 text-center">
         {itinerary?.destination ? `Planning your ${itinerary.destination} trip…` : "Curating your journey…"}
       </h2>
       <p className="text-stone dark:text-pebble text-sm text-center max-w-sm mb-4">
@@ -39,7 +39,7 @@ export default function Generating() {
       </p>
 
       {loadedCount > 0 && (
-        <p className="text-terracotta text-sm font-medium mb-8">
+        <p className="text-teal text-sm font-medium mb-8">
           Day {loadedCount} of {numDays} ready
         </p>
       )}
@@ -53,10 +53,10 @@ export default function Generating() {
               key={i}
               className="rounded-card border border-linen bg-white dark:bg-ash dark:border-slate p-5"
             >
-              <p className="text-xs font-semibold uppercase tracking-wider text-terracotta mb-1">
+              <p className="text-xs font-semibold uppercase tracking-wider text-teal mb-1">
                 Day {day.dayNumber}
               </p>
-              <p className="font-semibold text-clay dark:text-sand mb-2">{day.theme}</p>
+              <p className="font-semibold text-obsidian dark:text-sand mb-2">{day.theme}</p>
               <p className="text-stone dark:text-pebble text-sm">
                 {day.activities.length} activities · est. ${day.totalCost.toFixed(0)}
               </p>

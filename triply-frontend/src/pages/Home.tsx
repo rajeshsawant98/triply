@@ -22,8 +22,8 @@ export default function Home() {
       <main className="flex-1 flex flex-col items-center justify-center px-4 py-16">
         {/* Hero */}
         <div className="text-center mb-10 max-w-xl">
-          <h1 className="font-serif text-5xl md:text-6xl font-bold text-clay dark:text-sand mb-4 leading-tight">
-            <span className="text-terracotta">T</span>riply
+          <h1 className="font-serif text-5xl md:text-6xl font-bold text-obsidian dark:text-sand mb-4 leading-tight">
+            <span className="text-teal">T</span>riply
           </h1>
           <p className="text-stone dark:text-pebble text-lg">
             Describe your journey. Your personal concierge builds a day-by-day itinerary in seconds.
@@ -39,8 +39,8 @@ export default function Home() {
               placeholder="5 days in Tokyo, budget $2000, love food and temples…"
               rows={3}
               className="
-                w-full rounded-card border border-linen bg-white px-5 py-4 text-base text-clay placeholder-stone resize-none
-                focus:outline-none focus:ring-2 focus:ring-terracotta focus:border-transparent
+                w-full rounded-card border border-linen bg-white px-5 py-4 text-base text-obsidian placeholder-stone resize-none
+                focus:outline-none focus:ring-2 focus:ring-teal focus:border-transparent
                 dark:bg-ash dark:border-slate dark:text-sand dark:placeholder-pebble
                 transition-shadow duration-150
               "

@@ -9,9 +9,9 @@ export function Button({ variant = "primary", size = "md", className = "", child
   const base = "inline-flex items-center justify-center font-sans font-medium rounded-btn transition-colors duration-150 disabled:opacity-50 disabled:cursor-not-allowed"
 
   const variants = {
-    primary: "bg-terracotta hover:bg-terracotta-hover text-white",
-    secondary: "border border-terracotta text-terracotta bg-transparent hover:bg-terracotta/5",
-    ghost: "text-terracotta bg-transparent hover:bg-terracotta/5",
+    primary: "bg-teal hover:bg-teal-hover text-white",
+    secondary: "border border-teal text-teal bg-transparent hover:bg-teal/5",
+    ghost: "text-teal bg-transparent hover:bg-teal/5",
   }
 
   const sizes = {

@@ -1,7 +1,8 @@
 from datetime import datetime
 from uuid import UUID
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field
+from pydantic.alias_generators import to_camel
 
 
 class TripRequestSchema(BaseModel):
@@ -73,6 +74,12 @@ class RefineRequestSchema(BaseModel):
 
 
 class TripResponseSchema(BaseModel):
+    model_config = ConfigDict(
+        from_attributes=True,
+        alias_generator=to_camel,
+        populate_by_name=True,
+    )
+
     id: UUID
     destination: str
     num_days: int
@@ -82,4 +89,22 @@ class TripResponseSchema(BaseModel):
     created_at: datetime
     updated_at: datetime
 
-    model_config = {"from_attributes": True}
+
+class ItineraryResponseSchema(BaseModel):
+    model_config = ConfigDict(
+        from_attributes=True,
+        alias_generator=to_camel,
+        populate_by_name=True,
+    )
+
+    id: UUID
+    trip_id: UUID
+    days: list
+    summary: str
+    version: int
+    generated_at: datetime
+
+
+class GetTripResponseSchema(BaseModel):
+    trip: TripResponseSchema
+    itinerary: ItineraryResponseSchema | None

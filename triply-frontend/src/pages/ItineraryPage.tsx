@@ -1,19 +1,21 @@
-import { useState } from "react"
-import { useParams, Link } from "react-router-dom"
+import { useState, useEffect } from "react"
+import { useParams, Link, useNavigate } from "react-router-dom"
+import { useMutation, useQuery } from "@tanstack/react-query"
 import { useItineraryStore } from "../stores/itineraryStore"
 import { NavBar } from "../components/ui/NavBar"
 import { Button } from "../components/ui/Button"
 import { Card } from "../components/ui/Card"
 import { Chip } from "../components/ui/Chip"
 import { CategoryPill } from "../components/ui/CategoryPill"
+import { createTrip, activateTrip, getTrip } from "triply-shared/api/tripApi"
 import type { Activity } from "triply-shared"
 
 function ActivityCard({ activity }: { activity: Activity }) {
   return (
     <Card className="p-4 mb-3">
       <div className="flex justify-between items-start mb-1">
-        <span className="font-medium text-clay dark:text-sand">{activity.name}</span>
-        <span className="text-terracotta font-semibold text-sm ml-2 shrink-0">
+        <span className="font-medium text-obsidian dark:text-sand">{activity.name}</span>
+        <span className="text-teal font-semibold text-sm ml-2 shrink-0">
           ${activity.estimatedCost}
         </span>
       </div>
@@ -47,7 +49,7 @@ function RefinementPanel() {
         onClick={() => setOpen((o) => !o)}
         className="w-full flex items-center justify-between px-5 py-4 text-left"
       >
-        <span className="font-serif text-base font-semibold text-clay dark:text-sand">
+        <span className="font-serif text-base font-semibold text-obsidian dark:text-sand">
           Refine your itinerary
         </span>
         <svg
@@ -75,8 +77,8 @@ function RefinementPanel() {
               onChange={(e) => setMessage(e.target.value)}
               placeholder="Tell your concierge how to adjust…"
               className="
-                flex-1 rounded-btn border border-linen bg-sand px-4 py-2.5 text-sm text-clay placeholder-stone
-                focus:outline-none focus:ring-2 focus:ring-terracotta
+                flex-1 rounded-btn border border-linen bg-sand px-4 py-2.5 text-sm text-obsidian placeholder-stone
+                focus:outline-none focus:ring-2 focus:ring-teal
                 dark:bg-obsidian dark:border-slate dark:text-sand dark:placeholder-pebble
               "
             />
@@ -90,9 +92,64 @@ function RefinementPanel() {
 
 export default function ItineraryPage() {
   const { tripId } = useParams<{ tripId: string }>()
+  const navigate = useNavigate()
   const itinerary = useItineraryStore((s) => s.itinerary)
+  const setItinerary = useItineraryStore((s) => s.setItinerary)
   const isStreaming = useItineraryStore((s) => s.isStreaming)
   const [activeDay, setActiveDay] = useState(1)
+  // tripId in the URL after streaming is the in-memory itinerary id (not yet persisted).
+  // Only treat it as a saved trip id if it differs from the itinerary's own id.
+  const [savedTripId, setSavedTripId] = useState<string | null>(
+    tripId && tripId !== itinerary?.id ? tripId : null
+  )
+
+  // Fetch from backend when navigating directly (store is empty)
+  const { data: tripData } = useQuery({
+    queryKey: ["trip", tripId],
+    queryFn: () => getTrip(tripId!),
+    enabled: !!tripId && !itinerary && !isStreaming,
+  })
+
+  useEffect(() => {
+    if (!tripData?.itinerary || !tripData?.trip) return
+    const { trip, itinerary: saved } = tripData
+    setItinerary({
+      id: String(saved.id),
+      destination: trip.destination,
+      numDays: trip.numDays,
+      totalEstimatedCost: trip.totalEstimatedCost,
+      days: saved.days,
+      summary: saved.summary,
+      generatedAt: String(saved.generatedAt),
+      version: saved.version,
+    })
+  }, [tripData, setItinerary])
+
+  const saveMutation = useMutation({
+    mutationFn: () => {
+      if (!itinerary) throw new Error("No itinerary to save")
+      return createTrip({
+        destination: itinerary.destination,
+        numDays: itinerary.days.length,
+        totalEstimatedCost: itinerary.days.reduce((sum, d) => sum + d.totalCost, 0),
+        itinerary,
+      })
+    },
+    onSuccess: (trip) => {
+      setSavedTripId(trip.id)
+      navigate(`/itinerary/${trip.id}`, { replace: true })
+    },
+  })
+
+  const activateMutation = useMutation({
+    mutationFn: () => {
+      if (!savedTripId) throw new Error("Trip must be saved before starting")
+      return activateTrip(savedTripId)
+    },
+    onSuccess: () => {
+      navigate(`/itinerary/${savedTripId}/wallet`)
+    },
+  })
 
   if (isStreaming) {
     return (
@@ -100,7 +157,7 @@ export default function ItineraryPage() {
         <NavBar />
         <div className="flex-1 flex items-center justify-center">
           <div className="flex items-center gap-3 text-stone dark:text-pebble animate-pulse">
-            <div className="w-5 h-5 rounded-full bg-terracotta/40 animate-ping" />
+            <div className="w-5 h-5 rounded-full bg-teal/40 animate-ping" />
             <span>Curating your itinerary…</span>
           </div>
         </div>
@@ -139,15 +196,28 @@ export default function ItineraryPage() {
         {/* Header row */}
         <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 mb-6">
           <div>
-            <h1 className="font-serif text-3xl font-bold text-clay dark:text-sand leading-tight">
+            <h1 className="font-serif text-3xl font-bold text-obsidian dark:text-sand leading-tight">
               {itinerary.destination}
             </h1>
             <p className="text-stone dark:text-pebble mt-1 max-w-lg">{itinerary.summary}</p>
           </div>
           <div className="flex items-center gap-2 shrink-0">
-            <Button variant="secondary" size="sm">Save journey</Button>
-            <Button size="sm">Start trip</Button>
-            <Link to={`/itinerary/${tripId}/wallet`}>
+            <Button
+              variant="secondary"
+              size="sm"
+              disabled={saveMutation.isPending || !!savedTripId}
+              onClick={() => saveMutation.mutate()}
+            >
+              {saveMutation.isPending ? "Saving…" : savedTripId ? "Saved" : "Save journey"}
+            </Button>
+            <Button
+              size="sm"
+              disabled={!savedTripId || activateMutation.isPending}
+              onClick={() => activateMutation.mutate()}
+            >
+              {activateMutation.isPending ? "Starting…" : "Start trip"}
+            </Button>
+            <Link to={`/itinerary/${savedTripId ?? tripId}/wallet`}>
               <Button variant="ghost" size="sm">Wallet</Button>
             </Link>
           </div>
@@ -165,8 +235,8 @@ export default function ItineraryPage() {
                   className={`
                     shrink-0 rounded-chip px-4 py-2 text-sm font-medium transition-colors duration-150
                     ${activeDay === day.dayNumber
-                      ? "bg-terracotta text-white"
-                      : "bg-linen text-clay hover:bg-linen/70 dark:bg-ash dark:text-pebble dark:hover:bg-slate"
+                      ? "bg-teal text-white"
+                      : "bg-linen text-obsidian hover:bg-linen/70 dark:bg-ash dark:text-pebble dark:hover:bg-slate"
                     }
                   `}
                 >
@@ -178,7 +248,7 @@ export default function ItineraryPage() {
             {/* Day theme */}
             {currentDay && (
               <>
-                <h2 className="font-serif text-xl font-semibold text-clay dark:text-sand mb-4">
+                <h2 className="font-serif text-xl font-semibold text-obsidian dark:text-sand mb-4">
                   Day {currentDay.dayNumber} — {currentDay.theme}
                 </h2>
 
@@ -189,7 +259,7 @@ export default function ItineraryPage() {
                 </div>
 
                 <div className="mt-4 flex justify-between text-sm text-stone dark:text-pebble">
-                  <span>Day total: <span className="text-terracotta font-semibold">${currentDay.totalCost}</span></span>
+                  <span>Day total: <span className="text-teal font-semibold">${currentDay.totalCost}</span></span>
                   <span>~{currentDay.totalDistanceKm} km</span>
                 </div>
 
@@ -226,7 +296,7 @@ export default function ItineraryPage() {
       </main>
 
       {/* Mobile floating chat button */}
-      <button className="lg:hidden fixed bottom-6 right-6 w-14 h-14 rounded-full bg-terracotta text-white shadow-warm-md flex items-center justify-center hover:bg-terracotta-hover transition-colors">
+      <button className="lg:hidden fixed bottom-6 right-6 w-14 h-14 rounded-full bg-teal text-white shadow-warm-md flex items-center justify-center hover:bg-teal-hover transition-colors">
         <svg xmlns="http://www.w3.org/2000/svg" className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" />
         </svg>

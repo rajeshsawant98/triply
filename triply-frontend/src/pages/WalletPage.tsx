@@ -19,12 +19,12 @@ const CATEGORY_LABELS: Record<string, string> = {
 }
 
 const CATEGORY_COLORS: Record<string, string> = {
-  food: "bg-amber",
-  transport: "bg-stone",
-  accommodation: "bg-[#5B8A8A]",
-  activities: "bg-[#9B7FBD]",
-  shopping: "bg-terracotta/70",
-  buffer: "bg-sage",
+  food: "bg-teal",
+  transport: "bg-teal/60",
+  accommodation: "bg-teal/80",
+  activities: "bg-teal/40",
+  shopping: "bg-teal/70",
+  buffer: "bg-stone/50",
   other: "bg-pebble",
 }
 
@@ -34,7 +34,7 @@ function ProgressBar({ spent, allocated }: { spent: number; allocated: number })
   return (
     <div className="h-1.5 rounded-full bg-linen dark:bg-slate overflow-hidden">
       <div
-        className={`h-full rounded-full transition-all duration-500 ${isOver ? "bg-red-400" : "bg-terracotta"}`}
+        className={`h-full rounded-full transition-all duration-500 ${isOver ? "bg-red-400" : "bg-teal"}`}
         style={{ width: `${pct}%` }}
       />
     </div>
@@ -47,25 +47,25 @@ function BudgetSummaryCard({ summary }: { summary: BudgetSummary }) {
 
   return (
     <Card className="p-6 mb-6">
-      <h2 className="font-serif text-xl font-semibold text-clay dark:text-sand mb-5">
+      <h2 className="font-serif text-xl font-semibold text-obsidian dark:text-sand mb-5">
         Budget Overview
       </h2>
       <div className="grid grid-cols-3 gap-4 mb-5">
         <div>
           <p className="text-xs text-stone dark:text-pebble uppercase tracking-wide mb-1">Total Budget</p>
-          <p className="font-semibold text-clay dark:text-sand">
+          <p className="font-semibold text-obsidian dark:text-sand">
             {summary.currency} {summary.totalBudget.toLocaleString()}
           </p>
         </div>
         <div>
           <p className="text-xs text-stone dark:text-pebble uppercase tracking-wide mb-1">Spent</p>
-          <p className={`font-semibold ${isOver ? "text-red-500" : "text-terracotta"}`}>
+          <p className={`font-semibold ${isOver ? "text-red-500" : "text-teal"}`}>
             {summary.currency} {summary.totalSpent.toLocaleString()}
           </p>
         </div>
         <div>
           <p className="text-xs text-stone dark:text-pebble uppercase tracking-wide mb-1">Remaining</p>
-          <p className={`font-semibold ${isOver ? "text-red-500" : "text-sage"}`}>
+          <p className={`font-semibold ${isOver ? "text-teal/60" : "text-teal"}`}>
             {summary.currency} {summary.remaining.toLocaleString()}
           </p>
         </div>
@@ -73,7 +73,7 @@ function BudgetSummaryCard({ summary }: { summary: BudgetSummary }) {
       {/* Main progress bar */}
       <div className="h-2.5 rounded-full bg-linen dark:bg-slate overflow-hidden">
         <div
-          className={`h-full rounded-full transition-all duration-500 ${isOver ? "bg-red-400" : "bg-terracotta"}`}
+          className={`h-full rounded-full transition-all duration-500 ${isOver ? "bg-red-400" : "bg-teal"}`}
           style={{ width: `${spentPct}%` }}
         />
       </div>
@@ -88,7 +88,7 @@ function BudgetSummaryCard({ summary }: { summary: BudgetSummary }) {
 function CategoryBreakdown({ summary }: { summary: BudgetSummary }) {
   return (
     <Card className="p-6 mb-6">
-      <h2 className="font-serif text-xl font-semibold text-clay dark:text-sand mb-5">
+      <h2 className="font-serif text-xl font-semibold text-obsidian dark:text-sand mb-5">
         By Category
       </h2>
       <div className="space-y-4">
@@ -97,7 +97,7 @@ function CategoryBreakdown({ summary }: { summary: BudgetSummary }) {
             <div className="flex justify-between items-center mb-1.5">
               <div className="flex items-center gap-2">
                 <span className={`w-2.5 h-2.5 rounded-full ${CATEGORY_COLORS[row.category] ?? "bg-pebble"}`} />
-                <span className="text-sm font-medium text-clay dark:text-sand">
+                <span className="text-sm font-medium text-obsidian dark:text-sand">
                   {CATEGORY_LABELS[row.category] ?? row.category}
                 </span>
               </div>
@@ -120,8 +120,8 @@ function LogExpenseForm({ tripId, onClose }: { tripId: string; onClose: () => vo
   const [note, setNote] = useState("")
 
   const inputClass = `
-    w-full rounded-btn border border-linen bg-sand px-4 py-2.5 text-sm text-clay placeholder-stone
-    focus:outline-none focus:ring-2 focus:ring-terracotta
+    w-full rounded-btn border border-linen bg-sand px-4 py-2.5 text-sm text-obsidian placeholder-stone
+    focus:outline-none focus:ring-2 focus:ring-teal
     dark:bg-obsidian dark:border-slate dark:text-sand dark:placeholder-pebble
   `
 
@@ -132,8 +132,8 @@ function LogExpenseForm({ tripId, onClose }: { tripId: string; onClose: () => vo
   }
 
   return (
-    <Card className="p-5 mb-6 border-terracotta/30">
-      <h3 className="font-serif text-base font-semibold text-clay dark:text-sand mb-4">Log an Expense</h3>
+    <Card className="p-5 mb-6 border-teal/30">
+      <h3 className="font-serif text-base font-semibold text-obsidian dark:text-sand mb-4">Log an Expense</h3>
       <form onSubmit={handleSubmit} className="space-y-3">
         <div className="grid grid-cols-2 gap-3">
           <div>
@@ -193,7 +193,7 @@ function WalletChat({ tripId }: { tripId: string }) {
 
   return (
     <Card className="p-5">
-      <h2 className="font-serif text-xl font-semibold text-clay dark:text-sand mb-1">
+      <h2 className="font-serif text-xl font-semibold text-obsidian dark:text-sand mb-1">
         Wallet Concierge
       </h2>
       <p className="text-xs text-stone dark:text-pebble mb-4">
@@ -215,8 +215,8 @@ function WalletChat({ tripId }: { tripId: string }) {
               <div className={`
                 max-w-xs rounded-card px-4 py-2.5 text-sm
                 ${turn.role === "user"
-                  ? "bg-terracotta text-white"
-                  : "bg-linen dark:bg-ash text-clay dark:text-sand"
+                  ? "bg-teal text-white"
+                  : "bg-linen dark:bg-ash text-obsidian dark:text-sand"
                 }
               `}>
                 {turn.content}
@@ -234,8 +234,8 @@ function WalletChat({ tripId }: { tripId: string }) {
           onChange={(e) => setMessage(e.target.value)}
           placeholder="e.g. Spent ¥2400 on ramen"
           className="
-            flex-1 rounded-btn border border-linen bg-sand px-4 py-2.5 text-sm text-clay placeholder-stone
-            focus:outline-none focus:ring-2 focus:ring-terracotta
+            flex-1 rounded-btn border border-linen bg-sand px-4 py-2.5 text-sm text-obsidian placeholder-stone
+            focus:outline-none focus:ring-2 focus:ring-teal
             dark:bg-obsidian dark:border-slate dark:text-sand dark:placeholder-pebble
           "
         />
@@ -280,12 +280,12 @@ export default function WalletPage() {
         {/* Header */}
         <div className="flex items-center justify-between mb-8">
           <div>
-            <h1 className="font-serif text-3xl font-bold text-clay dark:text-sand">
+            <h1 className="font-serif text-3xl font-bold text-obsidian dark:text-sand">
               Trip Wallet
             </h1>
             <Link
               to={`/itinerary/${tripId}`}
-              className="text-sm text-terracotta hover:text-terracotta-hover mt-1 inline-block"
+              className="text-sm text-teal hover:text-teal-hover mt-1 inline-block"
             >
               ← Back to itinerary
             </Link>
@@ -335,7 +335,7 @@ export default function WalletPage() {
       {/* Mobile FAB */}
       <button
         onClick={() => setShowLogForm((v) => !v)}
-        className="lg:hidden fixed bottom-6 right-6 w-14 h-14 rounded-full bg-terracotta text-white shadow-warm-md flex items-center justify-center hover:bg-terracotta-hover transition-colors text-2xl font-light"
+        className="lg:hidden fixed bottom-6 right-6 w-14 h-14 rounded-full bg-teal text-white shadow-warm-md flex items-center justify-center hover:bg-teal-hover transition-colors text-2xl font-light"
       >
         +
       </button>

@@ -22,9 +22,18 @@ export async function getTrips(): Promise<Trip[]> {
   return response.data
 }
 
+export interface SavedItinerary {
+  id: string
+  tripId: string
+  days: Itinerary["days"]
+  summary: string
+  version: number
+  generatedAt: string
+}
+
 export interface GetTripResult {
   trip: Trip
-  itinerary: Itinerary
+  itinerary: SavedItinerary | null
 }
 
 export async function getTrip(tripId: string): Promise<GetTripResult> {

@@ -4,8 +4,6 @@
 
 
 ## 🟡 Up Next
-
-- [ ] Wire "Save journey" → `createTrip`, "Start trip" → `activateTrip` in `ItineraryPage.tsx`
 - [ ] Wire Wallet screens: replace mock data with `getBudgetSummary`, wire `logExpense` and `sendWalletMessage`
 - [ ] Implement conversational refinement: wire `refineTrip` + `patchDays` in refinement panel
 
@@ -23,7 +21,6 @@
 
 ### Web Frontend — Core
 - [ ] Integrate Google Maps JS SDK: MapView component with day-grouped numbered markers, auto-fit bounds, day filter
-- [ ] Build Save Trip button: calls `createTrip`, navigates to /trips
 - [ ] Build user preferences panel/page in web
 
 ### Web Frontend — Trip Wallet
@@ -53,6 +50,7 @@
 
 ## ✅ Done
 
+- [x] Wire "Save journey" → `createTrip`, "Start trip" → `activateTrip` in `ItineraryPage.tsx` (2026-04-06)
 - [x] API keys added to `.env` (`ANTHROPIC_API_KEY`, `GOOGLE_PLACES_API_KEY`)
 - [x] SSE streaming wired end-to-end: `useSSEStream.ts` hook, `Generating.tsx` consumes stream, navigates to `/itinerary/:id` on complete
 - [x] `ai_service.py` — single LLM call (Sonnet), buffers full response, emits `_type:meta` + per-day SSE events
@@ -63,14 +61,15 @@
 - [x] Markdown fence stripping in both `extract_trip_intent` and `stream_itinerary`
 - [x] React StrictMode double-fire fix — removed `started.current` guard so cleanup→restart works correctly
 
-- [x] Design system documented — `.claude/docs/design.md` (Desert Oasis / Digital Mirage)
+- [x] Design system updated to Siemens Teal palette — `design.md` revised, `terracotta`→`teal`, `clay`→`obsidian`, `sage`/`amber` removed
+- [x] Design system documented — `.claude/docs/design.md` (The Oasis Narrative / Digital Sanctuary)
 - [x] Web UI — all 6 screens implemented (Home, Generating, Itinerary, Wallet, MyTrips, Preferences)
-- [x] Web UI — Desert Oasis Tailwind tokens, dark mode, shared UI primitives (Button, Card, Chip, Badge, CategoryPill, NavBar)
+- [x] Web UI — Teal + Sand Tailwind tokens, dark mode, shared UI primitives (Button, Card, Chip, Badge, CategoryPill, NavBar)
 - [x] Web — triply-shared CJS/ESM fix via Vite alias to TS source
 - [x] Web — PostCSS config created, Tailwind now compiles correctly
 - [x] Mobile UI — all screens implemented (Home, Trips, Preferences, Itinerary, Wallet)
 - [x] Mobile — StyleSheet-based Desert Oasis theme (NativeWind dropped due to Expo SDK 51 conflicts)
-- [x] Mobile — Ionicons tab bar, terracotta active state
+- [x] Mobile — Ionicons tab bar, teal active state
 - [x] Mobile — Metro config wired to triply-shared TS source
 - [x] Initialize `triply-shared`: TypeScript package with all data model interfaces + constants + API service functions (`plannerApi`, `tripApi`, `walletApi`)
 - [x] Initialize `triply-backend`: FastAPI project structure, `main.py`, Dockerfile, `requirements.txt`, pydantic-settings config (with `get_allowed_origins()` fix), async SQLAlchemy + asyncpg, Alembic, all routers, all services, LLM client layer (Claude/Gemini/OpenAI)
