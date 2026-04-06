@@ -1,0 +1,67 @@
+# Tasks
+
+## 🔴 In Progress
+
+
+## 🟡 Up Next
+
+- [ ] Install dependencies: `cd triply-shared && npm install && npm run build`, then `cd triply-frontend && npm install`, then `cd triply-mobile && npm install`
+- [ ] Fill in `.env` API keys: `ANTHROPIC_API_KEY` and `GOOGLE_PLACES_API_KEY` (minimum to test end-to-end)
+- [ ] Wire SSE streaming in web frontend: write `src/hooks/useSSEStream.ts`, update `Home.tsx` to call `plannerApi.planTrip` on submit + populate `itineraryStore`, update `ItineraryPage.tsx` to render streaming day cards
+- [ ] Implement proper SSE day-by-day streaming in `ai_service.py`: buffer LLM chunks and emit complete `ItineraryDay` JSON objects per `data:` event (not raw token chunks)
+- [ ] Implement conversational refinement UI: ChatPanel alongside ItineraryPage, quick-action chips, call `refineTrip`, call `patchDays`
+
+## ⚪ Backlog
+
+### Backend — AI Layer
+- [ ] Implement intent extraction properly: call `extract_trip_intent` in the `/plan` handler before POI retrieval
+- [ ] Implement wallet LLM tool use properly: structured tool calling (`log_expense`, `benchmark_price`, `get_budget_summary`, `generate_replan`) via Anthropic tool use API
+- [ ] Implement proactive budget advisor: fire alert in wallet chat when remaining drops below 30% (once per trip via `alert_fired` flag)
+- [ ] Add Redis POI caching TTL strategy and Google Places API error handling with graceful degradation
+
+### Backend — Trip & Session Management
+- [ ] Implement planning session persistence: store ChatTurn[] in `planning_sessions` table, include `session_id` in /plan and /refine flows
+- [ ] Implement POST /refine properly: validate returned delta days with Pydantic, patch itinerary version number
+
+### Web Frontend — Core
+- [ ] Integrate Google Maps JS SDK: MapView component with day-grouped numbered markers, auto-fit bounds, day filter
+- [ ] Build Save Trip button: calls `createTrip`, navigates to /trips
+- [ ] Build user preferences panel/page in web
+
+### Web Frontend — Trip Wallet
+- [ ] Build Wallet tab inside ItineraryPage: BudgetSummaryCard, per-category breakdown with progress bars, color coding
+- [ ] Build "Log Actual" quick-add on activity cards (active trips only)
+- [ ] Build Wallet chat input: call `walletApi.sendWalletMessage`, render WalletChatTurn list
+- [ ] Build "Start Trip" button: calls `activateTrip`, unlocks Wallet tab
+- [ ] Build Scan button + upload sheet, ScanResultCard with receipt/menu display
+
+### Mobile App
+- [ ] Wire `plannerApi.planTrip` SSE stream on mobile (fetch + streaming reader) — navigate to `itinerary/[id]`
+- [ ] Build swipeable day tabs and ActivityCard component for `itinerary/[id]`
+- [ ] Integrate `react-native-maps`: day-grouped markers, bounds fit, full-screen toggle
+- [ ] Build bottom sheet chat for refinement + quick-action chips
+- [ ] Build Wallet tab on mobile: budget summary, expense logging, wallet chat
+- [ ] Build Scan & Advisor flow: camera roll / file picker, upload to `walletApi.uploadScan`, ScanResultCard
+- [ ] Wire "tap address → open native Google Maps" deep link (`Linking.openURL`)
+
+### Shared Package
+- [ ] Add `api/` barrel export to `triply-shared/index.ts`
+
+### Testing
+- [ ] Write integration tests for POST /plan (mock LLM + Google Places, verify SSE stream output)
+- [ ] Write unit tests for `wallet_service.py`: `log_expense`, `get_budget_summary`, `create_budget_for_trip`
+- [ ] Write unit tests for `scan_service.py`: PDF extraction, receipt/menu classification
+- [ ] Write web component tests: Home prompt submit, ItineraryPage day card render, MyTrips list
+
+## ✅ Done
+
+- [x] Initialize `triply-shared`: TypeScript package with all data model interfaces + constants + API service functions (`plannerApi`, `tripApi`, `walletApi`)
+- [x] Initialize `triply-backend`: FastAPI project structure, `main.py`, Dockerfile, `requirements.txt`, pydantic-settings config (with `get_allowed_origins()` fix), async SQLAlchemy + asyncpg, Alembic, all routers, all services, LLM client layer (Claude/Gemini/OpenAI)
+- [x] Set up Docker Compose: `postgis/postgis:15-3.4` (ARM64 native), redis, backend with hot-reload; Makefile with all dev targets
+- [x] Fix circular FK (`trips ↔ itineraries`): added `use_alter=True` on `Trip.itinerary_id`
+- [x] Fix Alembic env.py: reads `DATABASE_URL` from settings (not `alembic.ini`), excludes PostGIS system tables via `include_name` filter
+- [x] Create `alembic/script.py.mako` migration template
+- [x] Run initial Alembic migration: all 6 tables created in PostgreSQL ✓
+- [x] Initialize `triply-frontend`: React 18 + Vite + TypeScript, Tailwind CSS, React Router v6, TanStack Query, Zustand — Home/ItineraryPage/MyTrips pages + all Zustand stores
+- [x] Initialize `triply-mobile`: Expo managed workflow, Expo Router — Home/Trips/Preferences tabs + itinerary screen
+- [x] Write `CLAUDE.md`, architecture plan, task list, code-style and testing rules

@@ -1,0 +1,49 @@
+# ── Secrets ──────────────────────────────────────────────────────────────────
+.env
+.env.local
+.env.*.local
+
+# ── Python (triply-backend) ───────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+triply-backend/.venv/
+triply-backend/venv/
+triply-backend/.pytest_cache/
+triply-backend/.ruff_cache/
+triply-backend/htmlcov/
+triply-backend/.coverage
+triply-backend/dist/
+
+# ── Node / npm (triply-frontend, triply-shared) ───────────────────────────────
+node_modules/
+triply-frontend/dist/
+triply-frontend/.vite/
+triply-shared/dist/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# ── Expo / React Native (triply-mobile) ──────────────────────────────────────
+triply-mobile/.expo/
+triply-mobile/ios/
+triply-mobile/android/
+triply-mobile/dist/
+triply-mobile/.env
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision
+*.orig.*
+
+# ── OS ────────────────────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+
+# ── Editor ───────────────────────────────────────────────────────────────────
+.idea/
+*.swp
+*.swo
